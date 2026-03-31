@@ -76,7 +76,7 @@ ecommerce/
 
 ### 1️ Clone the Repository
 
-git clone https://github.com/your-username/ecommerce-project.git
+git clone https://github.com/varsha4726/ecommerce-project.git
 
 ### 2️ Navigate to Project Folder
 
