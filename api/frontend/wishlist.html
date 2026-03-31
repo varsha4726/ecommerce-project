@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wishlist</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      margin: 0;
+    }
+
+    header {
+      background: #ff4081;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .item {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>❤️ Wishlist</header>
+
+<div class="container" id="wishlist"></div>
+
+<script>
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let output = '';
+
+wishlist.forEach(item => {
+  output += `
+    <div class="item">
+      <h3>${item.name}</h3>
+      <p>₹ ${item.price}</p>
+    </div>
+  `;
+});
+
+document.getElementById("wishlist").innerHTML = output;
+</script>
+
+</body>
+</html>

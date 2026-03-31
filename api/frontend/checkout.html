@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+    }
+
+    header {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .item h3 {
+      margin: 0;
+    }
+
+    .price {
+      color: #764ba2;
+      font-weight: bold;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .pay-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .pay-btn:hover {
+      background: #6b46c1;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      color: green;
+      font-size: 18px;
+      margin-top: 15px;
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🧾 Checkout</header>
+
+<div class="container">
+
+  <div id="cart"></div>
+
+  <div class="total" id="total"></div>
+
+  <button class="pay-btn" onclick="pay()">💳 Pay Now</button>
+
+  <div class="loader" id="loader">⏳ Processing Payment...</div>
+  <div class="success" id="success">✅ Payment Successful!</div>
+
+</div>
+
+<script>
+let totalPrice = 0;
+
+fetch('http://127.0.0.1:8000/view-cart/')
+.then(res => res.json())
+.then(data => {
+  let output = '';
+  totalPrice = 0;
+
+  data.forEach(item => {
+    totalPrice += item.price;
+
+    output += `
+      <div class="item">
+        <h3>${item.product_name}</h3>
+        <p class="price">₹ ${item.price}</p>
+      </div>
+    `;
+  });
+
+  document.getElementById("cart").innerHTML = output;
+  document.getElementById("total").innerText = "Total: ₹ " + totalPrice;
+});
+
+function pay() {
+  document.getElementById("loader").style.display = "block";
+
+  fetch('http://127.0.0.1:8000/checkout/', {
+    method: 'POST'
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    setTimeout(() => {
+      window.location.href = "products.html";
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
