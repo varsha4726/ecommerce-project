@@ -11,19 +11,45 @@ The application allows users to browse products, add them to cart or wishlist, a
 
 ###  User Side
 
-* User Registration & Login
-* Product Listing (Dynamic from Backend)
-* Add to Cart
-* Wishlist (using Local Storage)
-* Checkout Page with Total Calculation
-* Payment Simulation with Success Message
+### 🔐 Register Page
+![Register](api/frontend/screenshots/regi1.png)
+
+## Successfully Registered and Stored 
+![Register](api/frontend/screenshots/regi2.png)
+
+### 🔐 Login Page
+### Using Wrong Username or Password
+![Login](api/frontend/screenshots/login2.png)
+
+### Using Correct Registration Username and Password
+![Login](api/frontend/screenshots/login3.png)
+
+### 🛍️ Products Page (Dynamic from Backend)
+![Products](api/frontend/screenshots/pro1.png)
+
+### ❤️ Wishlist Page (using Local Storage)
+![Wishlist](api/frontend/screenshots/wish.png)
+
+### 🛒 Cart Page
+![Cart](api/frontend/screenshots/cart.png)
+
+### Checkout Page with Total Calculation
+![Check](api/frontend/screenshots/check.png)
+
+---
 
 ###  Admin Side
+### Admin Login (Django Admin Panel) Add / Edit / Delete Products
+![admin](api/frontend/screenshots/bac1.png)
 
-* Admin Login (Django Admin Panel)
-* Add / Edit / Delete Products
-* View Orders (after checkout)
-* Acts as Notification System for Orders
+### View Registered Users 
+![admin](api/frontend/screenshots/bac2.png)
+
+### View Products 
+![admin](api/frontend/screenshots/bacpro.png)
+
+### View Orders (after checkout) Acts as Notification System for Orders
+![admin](api/frontend/screenshots/bac3.png)
 
 ---
 
