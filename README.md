@@ -12,10 +12,6 @@ The application allows users to browse products, add them to cart or wishlist, a
 ###  User Side
 
 * User Registration & Login
----
-![register] (frontend/screenshots/regi1.png)
-(frontend/screenshots/regi2.png)
----
 * Product Listing (Dynamic from Backend)
 * Add to Cart
 * Wishlist (using Local Storage)
